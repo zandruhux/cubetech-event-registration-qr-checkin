@@ -1,0 +1,10 @@
+# Normalize line endings so the repo works the same on Windows, macOS and Linux.
+* text=auto
+
+# Shell scripts (e.g. the Maven wrapper) must keep LF endings or they fail on Linux (Render).
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Windows scripts keep CRLF.
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
