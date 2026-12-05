@@ -37,10 +37,10 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- Database: JPA for queries, Flyway for schema migrations, PostgreSQL driver -->
+        <!-- Database: plain SQL through JdbcClient, Flyway for schema migrations, PostgreSQL driver -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
