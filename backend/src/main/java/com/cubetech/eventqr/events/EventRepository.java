@@ -6,7 +6,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import com.cubetech.eventqr.shared.time.TimeConfig;
+import com.cubetech.eventqr.shared.time.CebuTime;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -54,22 +54,29 @@ public class EventRepository {
                 .optional();
     }
 
+    /**
+     * Locks the event row until the current transaction ends, so only one registration for this
+     * event runs at a time. Anyone else registering for the same event waits here.
+     * Must be called inside a transaction. Returns false if there is no such published event.
+     */
+    public boolean lockPublishedById(long id) {
+        return jdbc.sql("SELECT id FROM events WHERE id = :id AND status = 'PUBLISHED' FOR UPDATE")
+                .param("id", id)
+                .query(Long.class)
+                .optional()
+                .isPresent();
+    }
+
     private static Event toEvent(ResultSet rs, int rowNum) throws SQLException {
         return new Event(
                 rs.getLong("id"),
                 rs.getString("title"),
                 rs.getString("description"),
                 rs.getString("venue"),
-                cebuTime(rs, "starts_at"),
-                cebuTime(rs, "ends_at"),
+                CebuTime.toCebu(rs.getObject("starts_at", OffsetDateTime.class)),
+                CebuTime.toCebu(rs.getObject("ends_at", OffsetDateTime.class)),
                 rs.getInt("capacity"),
                 rs.getString("status"),
                 rs.getInt("spots_taken"));
-    }
-
-    private static OffsetDateTime cebuTime(ResultSet rs, String column) throws SQLException {
-        return rs.getObject(column, OffsetDateTime.class)
-                .atZoneSameInstant(TimeConfig.CEBU)
-                .toOffsetDateTime();
     }
 }

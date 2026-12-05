@@ -35,6 +35,20 @@ public class EventService {
                 .orElseThrow(() -> ApiException.notFound("Event not found."));
     }
 
+    /**
+     * Like {@link #getEvent}, but first locks the event until the caller's transaction ends.
+     * Registering uses this so the "is there a spot left?" check and the insert can't be
+     * interleaved with another registration. The lock is taken in its own statement so the
+     * spot count that follows always sees registrations committed while we waited.
+     * Must be called inside a transaction.
+     */
+    public EventResponse getEventLockedForRegistration(long id) {
+        if (!events.lockPublishedById(id)) {
+            throw ApiException.notFound("Event not found.");
+        }
+        return getEvent(id);
+    }
+
     private static EventResponse toResponse(Event event, OffsetDateTime now) {
         int spotsLeft = Math.max(0, event.capacity() - event.spotsTaken());
         boolean full = spotsLeft == 0;
