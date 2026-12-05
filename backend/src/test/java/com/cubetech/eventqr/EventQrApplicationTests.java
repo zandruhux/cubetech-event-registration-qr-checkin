@@ -44,9 +44,10 @@ class EventQrApplicationTests {
     }
 
     @Test
-    void unknownRouteReturnsProblemJson() throws Exception {
+    void unlistedRoutesAreDeniedAsProblemJson() throws Exception {
+        // Everything not listed in SecurityConfig is refused before it can even be "not found".
         mvc.perform(get("/api/does-not-exist"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404));
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401));
     }
 }

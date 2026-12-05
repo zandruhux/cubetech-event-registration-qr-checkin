@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -20,7 +21,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+// This test is about the error format, not security, so the security filters are switched off.
 @WebMvcTest(controllers = GlobalExceptionHandlerTest.SampleController.class)
+@AutoConfigureMockMvc(addFilters = false)
 // TimeConfig supplies the Clock that the rate-limit config (picked up by the web slice) needs.
 @Import({GlobalExceptionHandlerTest.SampleController.class, TimeConfig.class})
 class GlobalExceptionHandlerTest {

@@ -10,7 +10,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Rate limits for the endpoints where someone could keep guessing.
- * Each endpoint has its own counter per client address. Sign-in and check-in get theirs when they are built.
+ * Each endpoint has its own counter per client address. Sign-in has its own, check-in gets one when it is built.
  */
 @Configuration
 @EnableConfigurationProperties(RateLimitProperties.class)
@@ -28,6 +28,8 @@ public class RateLimitConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(limit(properties.lookupPerMinute()))
                 .addPathPatterns("/api/tickets/lookup");
+        registry.addInterceptor(limit(properties.loginPerMinute()))
+                .addPathPatterns("/api/auth/login");
     }
 
     private RateLimitInterceptor limit(int perMinute) {

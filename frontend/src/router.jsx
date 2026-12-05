@@ -7,6 +7,10 @@ import EventDetailsPage from './features/events/EventDetailsPage.jsx'
 import { loadEvent, loadEvents } from './features/events/eventsApi.js'
 import RegistrationPage from './features/registration/RegistrationPage.jsx'
 import TicketPage from './features/tickets/TicketPage.jsx'
+import SignInPage from './features/auth/SignInPage.jsx'
+import { skipIfSignedIn } from './features/auth/authApi.js'
+import StaffHomePage from './features/staff/StaffHomePage.jsx'
+import { loadStaffProfile } from './features/staff/staffApi.js'
 
 // Every page lives in its feature folder; each new feature adds its routes here.
 export const router = createBrowserRouter([
@@ -23,6 +27,8 @@ export const router = createBrowserRouter([
           { path: 'events/:eventId', loader: loadEvent, Component: EventDetailsPage },
           { path: 'events/:eventId/register', loader: loadEvent, Component: RegistrationPage },
           { path: 'tickets', Component: TicketPage },
+          { path: 'staff/sign-in', loader: skipIfSignedIn, Component: SignInPage },
+          { path: 'staff', loader: loadStaffProfile, Component: StaffHomePage },
           { path: '*', Component: ErrorPage },
         ],
       },
