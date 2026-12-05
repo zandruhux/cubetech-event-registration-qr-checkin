@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLoaderData } from 'react-router'
+import { Link, useLoaderData, useNavigate } from 'react-router'
 import { ApiError } from '../../shared/api.js'
 import { formatDate, formatTimeRange } from '../../shared/cebuTime.js'
 import Field from './Field.jsx'
@@ -13,9 +13,7 @@ export default function RegistrationPage() {
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [ticket, setTicket] = useState(null)
-
-  if (ticket) return <Registered ticket={ticket} />
+  const navigate = useNavigate()
 
   if (!event.canRegister) {
     return (
@@ -43,7 +41,8 @@ export default function RegistrationPage() {
 
     setSubmitting(true)
     try {
-      setTicket(await registerForEvent(event.id, values))
+      const ticket = await registerForEvent(event.id, values)
+      navigate('/tickets', { state: { ticket } })
     } catch (err) {
       if (err instanceof ApiError && Object.keys(err.fieldErrors).length > 0) {
         setErrors(err.fieldErrors)
@@ -106,29 +105,6 @@ export default function RegistrationPage() {
           {submitting ? 'Registering…' : 'Register'}
         </button>
       </form>
-    </>
-  )
-}
-
-// Shown right after registering. The full ticket page (with the QR code) comes next.
-function Registered({ ticket }) {
-  return (
-    <>
-      <h1>You're registered!</h1>
-      <p>
-        Thank you, {ticket.fullName}. You are registered for <strong>{ticket.eventTitle}</strong>.
-      </p>
-      <p>
-        {formatDate(ticket.startsAt)} · {formatTimeRange(ticket.startsAt, ticket.endsAt)}
-        <br />
-        {ticket.venue}
-      </p>
-
-      <p>Your ticket code:</p>
-      <p className="ticket-code">{ticket.ticketCode}</p>
-      <p className="hint">Keep this code. You will need it, with your email, to find your ticket again.</p>
-
-      <Link to="/">← Back to events</Link>
     </>
   )
 }

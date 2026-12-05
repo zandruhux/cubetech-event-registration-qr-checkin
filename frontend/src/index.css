@@ -182,3 +182,60 @@ h1 {
   letter-spacing: 0.05em;
   word-break: break-all;
 }
+
+/* Ticket page */
+.ticket {
+  max-width: 420px;
+  padding: 1.25rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.ticket h2 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.3rem;
+}
+
+.ticket .status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: #14532d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ticket .status-waitlisted {
+  background: #fff7e0;
+  color: #7a4b00;
+}
+
+.ticket .status-cancelled {
+  background: #fef3f2;
+  color: #7a271a;
+}
+
+.ticket .status-checked_in {
+  background: #e7f0ff;
+  color: #1a3d7c;
+}
+
+.qr {
+  margin: 1rem auto;
+  padding: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  background: #fff;
+}
+
+/* The QR scales down on narrow phones instead of overflowing. */
+.qr svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}

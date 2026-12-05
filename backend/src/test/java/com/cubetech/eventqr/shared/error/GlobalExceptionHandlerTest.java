@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.cubetech.eventqr.shared.time.TimeConfig;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -20,7 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @WebMvcTest(controllers = GlobalExceptionHandlerTest.SampleController.class)
-@Import(GlobalExceptionHandlerTest.SampleController.class)
+// TimeConfig supplies the Clock that the rate-limit config (picked up by the web slice) needs.
+@Import({GlobalExceptionHandlerTest.SampleController.class, TimeConfig.class})
 class GlobalExceptionHandlerTest {
 
     @Autowired

@@ -9,6 +9,7 @@ export default function Layout() {
         <Link to="/" className="brand">Event Check-in</Link>
         <nav>
           <Link to="/">Events</Link>
+          <Link to="/tickets">My ticket</Link>
         </nav>
       </header>
       <main className="container">
