@@ -23,13 +23,13 @@ export function skipIfSignedIn() {
 }
 
 /**
- * Calls a staff endpoint with the saved token. If the server says the token is no longer good
- * (expired, or never valid), the session is cleared and the user is sent to sign in again.
+ * Calls a staff endpoint (the token is added by the api client). If the server says the token is
+ * no longer good (expired, or never valid), the session is cleared and the user is sent to sign in again.
  */
 export async function staffGet(path) {
-  const session = requireStaff()
+  requireStaff()
   try {
-    return await api.get(path, { token: session.token })
+    return await api.get(path)
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) {
       clearSession()
