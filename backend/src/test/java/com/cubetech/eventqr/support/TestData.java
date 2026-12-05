@@ -39,15 +39,20 @@ public class TestData {
         return event(title, startsAt, capacity, "PUBLISHED");
     }
 
-    /** A registration with a unique email and a real ticket code. */
+    /** A registration with a unique email and a real ticket code. Returns the ticket code. */
     public String registration(long eventId, String status) {
+        return registration(eventId, UUID.randomUUID() + "@example.com", status);
+    }
+
+    /** A registration for a specific email. Returns the ticket code. */
+    public String registration(long eventId, String email, String status) {
         String ticketCode = TicketCodes.generate();
         jdbc.sql("""
                         INSERT INTO registrations (event_id, full_name, email, mobile, ticket_code, status)
                         VALUES (:eventId, 'Test Attendee', :email, '09171234567', :ticketCode, :status)
                         """)
                 .param("eventId", eventId)
-                .param("email", UUID.randomUUID() + "@example.com")
+                .param("email", email)
                 .param("ticketCode", ticketCode)
                 .param("status", status)
                 .update();
