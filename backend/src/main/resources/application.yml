@@ -39,5 +39,13 @@ app:
     enabled: ${DEMO_DATA_ENABLED:true}
   rate-limit:
     lookup-per-minute: ${RATE_LIMIT_LOOKUP_PER_MINUTE:10}
+    login-per-minute: ${RATE_LIMIT_LOGIN_PER_MINUTE:10}
+  auth:
+    # Key that signs staff sign-in tokens (32+ characters). If empty, a random one is made at startup.
+    jwt-secret: ${JWT_SECRET:}
+    token-hours: 8
+  demo-staff:
+    username: staff
+    password: ${DEMO_STAFF_PASSWORD:Staff@2026}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

@@ -15,7 +15,8 @@ import org.springframework.context.annotation.Import;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest(properties = {"app.demo-data.enabled=false", "app.rate-limit.lookup-per-minute=1000"})
+@SpringBootTest(properties = {"app.demo-data.enabled=false", "app.rate-limit.lookup-per-minute=1000",
+        "app.rate-limit.login-per-minute=1000"})
 @AutoConfigureMockMvc
 @Import(TestDatabaseConfig.class)
 public @interface IntegrationTest {

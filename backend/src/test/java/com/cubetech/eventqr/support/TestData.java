@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import com.cubetech.eventqr.registration.TicketCodes;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /** Small helpers to put rows in the test database. */
 public class TestData {
@@ -16,7 +17,18 @@ public class TestData {
     }
 
     public void clear() {
-        jdbc.sql("TRUNCATE registrations, events RESTART IDENTITY CASCADE").update();
+        jdbc.sql("TRUNCATE registrations, events, staff_users RESTART IDENTITY CASCADE").update();
+    }
+
+    /** A staff account whose password is stored hashed, like the real thing. */
+    public void staff(String username, String password) {
+        jdbc.sql("""
+                        INSERT INTO staff_users (username, password_hash, full_name, role)
+                        VALUES (:username, :hash, 'Test Staff', 'STAFF')
+                        """)
+                .param("username", username)
+                .param("hash", new BCryptPasswordEncoder().encode(password))
+                .update();
     }
 
     /** A 3-hour event. */
