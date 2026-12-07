@@ -43,6 +43,17 @@ public class EventRepository {
                 .list();
     }
 
+    /** Every published event, past or future, soonest first. For the staff screens. */
+    public List<Event> findAllPublished() {
+        return jdbc.sql(SELECT_EVENTS_WITH_SPOTS_TAKEN + """
+                        WHERE e.status = 'PUBLISHED'
+                        GROUP BY e.id
+                        ORDER BY e.starts_at
+                        """)
+                .query(EventRepository::toEvent)
+                .list();
+    }
+
     /** One published event, including one that has already ended. */
     public Optional<Event> findPublishedById(long id) {
         return jdbc.sql(SELECT_EVENTS_WITH_SPOTS_TAKEN + """
