@@ -1,6 +1,6 @@
-import { useLoaderData } from 'react-router'
+import { Link, useLoaderData } from 'react-router'
 
-// The staff area. The check-in screen and attendee list are added to this page as they are built.
+// The staff area. Each staff screen gets a link here as it is built.
 export default function StaffHomePage() {
   const staff = useLoaderData()
 
@@ -10,7 +10,11 @@ export default function StaffHomePage() {
       <p>
         Signed in as <strong>{staff.fullName}</strong> ({staff.username}).
       </p>
-      <p className="hint">Check-in and the attendee list will appear here.</p>
+      <ul className="menu">
+        <li>
+          <Link to="/staff/check-in">Check in attendees</Link>
+        </li>
+      </ul>
     </>
   )
 }

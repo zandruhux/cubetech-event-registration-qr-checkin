@@ -11,6 +11,8 @@ import SignInPage from './features/auth/SignInPage.jsx'
 import { skipIfSignedIn } from './features/auth/authApi.js'
 import StaffHomePage from './features/staff/StaffHomePage.jsx'
 import { loadStaffProfile } from './features/staff/staffApi.js'
+import CheckInPage from './features/checkin/CheckInPage.jsx'
+import { loadTodaysEvents } from './features/checkin/checkInApi.js'
 
 // Every page lives in its feature folder; each new feature adds its routes here.
 export const router = createBrowserRouter([
@@ -29,6 +31,7 @@ export const router = createBrowserRouter([
           { path: 'tickets', Component: TicketPage },
           { path: 'staff/sign-in', loader: skipIfSignedIn, Component: SignInPage },
           { path: 'staff', loader: loadStaffProfile, Component: StaffHomePage },
+          { path: 'staff/check-in', loader: loadTodaysEvents, Component: CheckInPage },
           { path: '*', Component: ErrorPage },
         ],
       },
