@@ -22,19 +22,36 @@ export function skipIfSignedIn() {
   return null
 }
 
+export const isUnauthorized = (err) => err instanceof ApiError && err.status === 401
+
 /**
- * Calls a staff endpoint with the saved token. If the server says the token is no longer good
- * (expired, or never valid), the session is cleared and the user is sent to sign in again.
+ * Calls a staff endpoint (the token is added by the api client). If the server says the token is
+ * no longer good (expired, or never valid), the session is cleared and the user is sent to sign in again.
  */
 export async function staffGet(path) {
-  const session = requireStaff()
+  requireStaff()
   try {
-    return await api.get(path, { token: session.token })
+    return await api.get(path)
   } catch (err) {
-    if (err instanceof ApiError && err.status === 401) {
+    if (isUnauthorized(err)) {
       clearSession()
       throw redirect(SIGN_IN_PATH)
     }
+    throw err
+  }
+}
+
+/**
+ * For staff actions started from a button (not a page load). A page load can redirect from its
+ * loader, but a button handler can't, so on an expired sign-in this clears the session and
+ * rethrows the error: the page checks isUnauthorized(err) and navigates to the sign-in page.
+ */
+export async function staffPost(path, body) {
+  requireStaff()
+  try {
+    return await api.post(path, body)
+  } catch (err) {
+    if (isUnauthorized(err)) clearSession()
     throw err
   }
 }

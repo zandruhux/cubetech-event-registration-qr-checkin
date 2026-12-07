@@ -135,7 +135,8 @@ h1 {
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 0.65rem 0.75rem;
   border: 1px solid #888;
@@ -145,7 +146,8 @@ h1 {
   font-size: 1rem; /* 16px or more stops phones from zooming in on focus */
 }
 
-.field input[aria-invalid='true'] {
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'] {
   border-color: #b42318;
 }
 
@@ -249,4 +251,49 @@ h1 {
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Staff area */
+.menu {
+  padding-left: 1.25rem;
+}
+
+/* Check-in result: big, with text and an icon as well as colour */
+.result {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 3px solid;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.result p {
+  margin: 0.25rem 0;
+}
+
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.result-name {
+  font-size: 1.25rem;
+}
+
+.result-success {
+  border-color: #1a7f37;
+  background: #e8f5e9;
+  color: #14532d;
+}
+
+.result-warning {
+  border-color: #b7791f;
+  background: #fff7e0;
+  color: #7a4b00;
+}
+
+.result-error {
+  border-color: #c0392b;
+  background: #fef3f2;
+  color: #7a271a;
 }
